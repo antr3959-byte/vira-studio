@@ -1,25 +1,26 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/netlify-db";
 import * as schema from "./schema";
 
-const databaseUrl = process.env.DATABASE_URL;
-
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
+function createDb() {
+  // Netlify Database injects the connection details at runtime.
+  return drizzle({ schema });
 }
 
-const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
-};
+type Database = ReturnType<typeof createDb>;
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
-    connectionString: databaseUrl,
-  });
+let instance: Database | undefined;
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+function getDb(): Database {
+  instance ??= createDb();
+  return instance;
 }
 
-export const db = drizzle(pool, { schema });
+// Connect lazily so importing this module (e.g. while Next.js collects page
+// data during the build) never requires database credentials.
+export const db = new Proxy({} as Database, {
+  get(_target, prop) {
+    const target = getDb();
+    const value = Reflect.get(target, prop, target);
+    return typeof value === "function" ? value.bind(target) : value;
+  },
+});
