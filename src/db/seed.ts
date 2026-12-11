@@ -1,6 +1,5 @@
-import "dotenv/config";
 import { eq, sql } from "drizzle-orm";
-import { db, pool } from "./index";
+import { db } from "./index";
 import {
   adminUsers,
   categories,
@@ -225,12 +224,10 @@ if (require.main === module) {
   seedDatabase()
     .then(async () => {
       console.log("Database seeded successfully.");
-      await pool.end();
       process.exit(0);
     })
     .catch(async (err) => {
       console.error("Seed error:", err);
-      await pool.end();
       process.exit(1);
     });
 }
