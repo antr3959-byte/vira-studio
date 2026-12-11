@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-vazirmatn), "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-space-grotesk), "Space Grotesk", ui-monospace, monospace;
+  --color-obsidian: #07080b;
+  --color-carbon: #0e1117;
+  --color-graphite: #141821;
+  --color-gold: #d4a853;
+  --color-gold-light: #e8c57b;
+  --color-ivory: #f5f3ee;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #07080b;
+  --bg-carbon: #0e1117;
+  --bg-graphite: #141821;
+  --accent-gold: #d4a853;
+  --accent-gold-light: #e8c57b;
+  --text-ivory: #f5f3ee;
+  --text-silver: #a1a7b3;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-vazirmatn), system-ui, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(212, 168, 83, 0.32);
+  color: #f5f3ee;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.48);
+}
+
+/* Luxury metallic gradient text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f6e4bc 0%, #d4a853 48%, #f0d394 78%, #b88938 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes gold-shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Animated button sheen */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e5c174 0%, #d4a853 55%, #be8e3a 100%);
+  color: #090a0e;
+  box-shadow: 0 10px 30px -10px rgba(212, 168, 83, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 16px 38px -10px rgba(232, 197, 123, 0.7);
+  filter: brightness(1.04);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(140%) skewX(-20deg);
+}
+
+.glass-panel {
+  background: rgba(14, 17, 23, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 26, 35, 0.88) 0%,
+    rgba(12, 14, 20, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Marquee animation */
+@keyframes marquee-track {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-track 32s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle orbital rotation */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 38s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 28s linear infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide scrollbars on horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle dot grid backdrop */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(212, 168, 83, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-gentle,
+  .animate-pulse-ring,
+  .text-gold-gradient {
+    animation: none !important;
+  }
+}
